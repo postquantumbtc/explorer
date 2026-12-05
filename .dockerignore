@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!explorer.py
+!chain.py
+!contract.py
+!api.py
+!web/
+!web/**
+**/.DS_Store

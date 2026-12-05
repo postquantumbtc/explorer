@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#132b23" />
+    <title>QBIT Explorer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="topbar">
+      <div class="bar-inner">
+        <a href="/" class="brand" aria-label="QBIT Explorer home"
+          ><span class="mark" aria-hidden="true"></span><b>qbit</b><span class="brand-divider"></span
+          ><span>Explorer</span></a
+        >
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="/" data-nav="home">Overview</a><a href="/blocks" data-nav="blocks">Blocks</a
+          ><a href="/transactions" data-nav="transactions">Transactions</a
+          ><a href="/addresses" data-nav="addresses">Addresses</a>
+        </nav>
+        <span class="network" id="network" role="status"><i></i><span>Connecting</span></span>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+      <p class="loading" role="status">Loading chain data…</p>
+    </main>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <!-- network-switch --><span class="foot-brand"><i class="mini-mark"></i> QBIT Explorer</span
+        ><a href="/api">JSON API <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </body>
+</html>
