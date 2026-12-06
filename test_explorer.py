@@ -9,6 +9,7 @@ from decimal import Decimal
 from api import APIError, Read
 from chain import Index, NETWORKS, Node, RPCError, connect
 from contract import specification
+from explorer import render_page
 
 
 def digest(label):
@@ -96,6 +97,26 @@ class PublicNode:
                 raise RPCError("Unknown transaction", -5)
             return self.pool[p[0]][method == "getmempoolentry"]
         raise AssertionError(method)
+
+
+class ExplorerPageTest(unittest.TestCase):
+    def test_footer_network_switch(self):
+        public = "https://explorer.postquantumbtc.org"
+        cases = [
+            ("", "main", True, "/aden/", "Switch to Aden testnet"),
+            ("/aden", "aden", True, "/", "Switch to Mainnet"),
+            ("", "main", False, public + "/aden/", "View Aden testnet on the public explorer"),
+            ("", "aden", False, public + "/", "View Mainnet on the public explorer"),
+            ("/aden", "aden", False, public + "/", "View Mainnet on the public explorer"),
+        ]
+        for prefix, network, both, href, label in cases:
+            with self.subTest(prefix=prefix, network=network, both=both):
+                page = render_page(prefix, network, both)
+                footer = page.partition("<footer ")[2].partition("</footer>")[0]
+                link = footer.partition("<a data-chain-switch ")[2].partition("</a>")[0]
+                self.assertIn(f'href="{href}"', link)
+                self.assertEqual(link.partition(">")[2], label)
+                self.assertEqual('rel="external"' in link, not both)
 
 
 class ExplorerTest(unittest.TestCase):

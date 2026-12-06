@@ -43,6 +43,19 @@ def default_cookie(network):
     return base / DIRS[network] / ".cookie"
 
 
+def render_page(prefix, network, both_networks):
+    html = (ROOT / "web/index.html").read_text().replace('href="/', f'href="{prefix}/')
+    to, label = ("/", "Mainnet") if network == "aden" else ("/aden/", "Aden testnet")
+    if both_networks:
+        switch = f'<a data-chain-switch href="{to}">Switch to {label}</a>'
+    else:
+        switch = (
+            f'<a data-chain-switch rel="external" href="https://explorer.postquantumbtc.org{to}">'
+            f'View {label} on the public explorer</a>'
+        )
+    return html.replace("<!-- network-switch -->", switch)
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "QBITExplorer/1"
     sys_version = ""
@@ -103,12 +116,8 @@ class Handler(BaseHTTPRequestHandler):
             elif path in ASSETS:
                 self.reply(200, (ROOT / "web" / path[1:]).read_bytes(), ASSETS[path])
             elif PAGE.fullmatch(path):
-                html = (ROOT / "web/index.html").read_text().replace('href="/', f'href="{prefix}/')
-                switch = ""
-                if len(self.server.indexes) > 1:
-                    to, label = ("/", "Mainnet") if prefix else ("/aden/", "Aden")
-                    switch = f'<a data-chain-switch href="{to}">Switch to {label}</a>'
-                self.reply(200, html.replace("<!-- network-switch -->", switch).encode(), "text/html; charset=utf-8")
+                html = render_page(prefix, index.network, len(self.server.indexes) > 1)
+                self.reply(200, html.encode(), "text/html; charset=utf-8")
             else:
                 raise APIError(404, "not_found", "Resource not found.")
         except APIError as exc:

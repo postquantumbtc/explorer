@@ -20,7 +20,7 @@ const clock = new Intl.DateTimeFormat("en-US", {
 });
 const names = {
   main: "Mainnet",
-  aden: "Aden",
+  aden: "Aden testnet",
 };
 const escapeHTML = (value) =>
   String(value ?? "").replace(
