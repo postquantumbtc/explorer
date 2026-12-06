@@ -100,7 +100,7 @@ class PublicNode:
 
 
 class ExplorerPageTest(unittest.TestCase):
-    def test_footer_network_switch(self):
+    def test_network_switch_only_in_toolbar(self):
         public = "https://explorer.postquantumbtc.org"
         cases = [
             ("", "main", True, "/aden/", "Switch to Aden testnet"),
@@ -112,8 +112,9 @@ class ExplorerPageTest(unittest.TestCase):
         for prefix, network, both, href, label in cases:
             with self.subTest(prefix=prefix, network=network, both=both):
                 page = render_page(prefix, network, both)
-                footer = page.partition("<footer ")[2].partition("</footer>")[0]
-                link = footer.partition("<a data-chain-switch ")[2].partition("</a>")[0]
+                self.assertEqual(page.count("data-chain-switch"), 1)
+                toolbar = page.partition('<div class="chain-tools">')[2].partition("</div>")[0]
+                link = toolbar.partition("<a data-chain-switch ")[2].partition("</a>")[0]
                 self.assertIn(f'href="{href}"', link)
                 self.assertEqual(link.partition(">")[2], label)
                 self.assertEqual('rel="external"' in link, not both)

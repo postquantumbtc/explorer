@@ -24,7 +24,7 @@ The `--rpc-cookie` option takes precedence over the `QBIT_RPC_COOKIE` environmen
 
 ## Hosted Explorer
 
-The public explorer serves mainnet at `/` and Aden at `/aden/`. Both indexes have independent SQLite databases under `/var/lib/qbit-explorer`. Use the link in the toolbar or footer to switch between Mainnet and Aden testnet. On single-network installations, the link opens the other network on the public explorer. JSON clients can select a chain by URL, including the OpenAPI description. [Mainnet network status](https://explorer.postquantumbtc.org/api/v1/network) · [Aden network status](https://explorer.postquantumbtc.org/aden/api/v1/network)
+The public explorer serves mainnet at `/` and Aden at `/aden/`. Both indexes have independent SQLite databases under `/var/lib/qbit-explorer`. Use the link in the toolbar to switch between Mainnet and Aden testnet. On single-network installations, the link opens the other network on the public explorer. JSON clients can select a chain by URL, including the OpenAPI description. [Mainnet network status](https://explorer.postquantumbtc.org/api/v1/network) · [Aden network status](https://explorer.postquantumbtc.org/aden/api/v1/network)
 
 The Docker image runs `--both-networks`. Configure `QBIT_MAIN_RPC_{HOST,PORT,USER,PASSWORD}` and `QBIT_ADEN_RPC_{HOST,PORT,USER,PASSWORD}` with the private Core service addresses and read-only RPC accounts. Local single-network operation continues to support cookie authentication.
 
