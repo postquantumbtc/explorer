@@ -1,6 +1,6 @@
 "use strict";
 
-const chainBase = /^\/chernobyl(?:\/|$)/.test(location.pathname) ? "/chernobyl" : "";
+const chainBase = /^\/aden(?:\/|$)/.test(location.pathname) ? "/aden" : "";
 const main = document.querySelector("#main");
 const networkBadge = document.querySelector("#network");
 const quantity = new Intl.NumberFormat("en-US");
@@ -20,7 +20,7 @@ const clock = new Intl.DateTimeFormat("en-US", {
 });
 const names = {
   main: "Mainnet",
-  chernobyl: "Chernobyl",
+  aden: "Aden",
 };
 const escapeHTML = (value) =>
   String(value ?? "").replace(

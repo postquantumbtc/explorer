@@ -26,9 +26,9 @@ ASSETS = {
     "/fonts/OFL.txt": "text/plain; charset=utf-8",
 }
 PAGE = re.compile(r"/(?:|blocks|transactions|addresses|mempool|api|(?:block|tx|address)/[^/]+)")
-PORTS = {"main": 9332, "chernobyl": 49332}
-WEB_PORTS = {"main": 8788, "chernobyl": 8789}
-DIRS = {"main": "", "chernobyl": "testnet4"}
+PORTS = {"main": 9332, "aden": 49332}
+WEB_PORTS = {"main": 8788, "aden": 8789}
+DIRS = {"main": "", "aden": "aden"}
 
 
 def default_cookie(network):
@@ -74,11 +74,11 @@ class Handler(BaseHTTPRequestHandler):
             path = unquote(url.path).rstrip("/") or "/"
             prefix = ""
             index = self.server.index
-            if path == "/chernobyl" or path.startswith("/chernobyl/"):
-                index = self.server.indexes.get("chernobyl")
+            if path == "/aden" or path.startswith("/aden/"):
+                index = self.server.indexes.get("aden")
                 if index is None:
-                    raise APIError(404, "not_found", "Chernobyl is unavailable on this explorer.")
-                prefix = "/chernobyl"
+                    raise APIError(404, "not_found", "Aden is unavailable on this explorer.")
+                prefix = "/aden"
                 path = path[len(prefix):] or "/"
             if path == "/api/v1/openapi.json":
                 contract = specification()
@@ -101,7 +101,7 @@ class Handler(BaseHTTPRequestHandler):
                 html = (ROOT / "web/index.html").read_text().replace('href="/', f'href="{prefix}/')
                 switch = ""
                 if len(self.server.indexes) > 1:
-                    to, label = ("/", "Mainnet") if prefix else ("/chernobyl/", "Chernobyl")
+                    to, label = ("/", "Mainnet") if prefix else ("/aden/", "Aden")
                     switch = f'<a data-chain-switch href="{to}">Switch to {label}</a>'
                 self.reply(200, html.replace("<!-- network-switch -->", switch).encode(), "text/html; charset=utf-8")
             else:
@@ -142,12 +142,12 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--network", choices=NETWORKS, default="main", help="Qbitcoin network (default: main)")
-    parser.add_argument("--both-networks", action="store_true", help="Serve mainnet at / and Chernobyl at /chernobyl/")
+    parser.add_argument("--both-networks", action="store_true", help="Serve mainnet at / and Aden at /aden/")
     parser.add_argument("--rpc-cookie", type=Path)
     parser.add_argument("--rpc-port", type=int)
     parser.add_argument("--data-dir", type=Path, default=ROOT / ".explorer")
     parser.add_argument("--bind", default="127.0.0.1")
-    parser.add_argument("--port", type=int, help="HTTP port (main: 8788, chernobyl: 8789)")
+    parser.add_argument("--port", type=int, help="HTTP port (main: 8788, aden: 8789)")
     parser.add_argument("--poll", type=float, default=5, help="Seconds between node polls")
     opts = parser.parse_args()
     if opts.port is None:

@@ -15,8 +15,8 @@ def digest(label):
     return hashlib.sha256(label.encode()).hexdigest()
 
 
-A = "chernobyl1z" + "q" * 58
-B = "chernobyl1z" + "p" * 58
+A = "aden1z" + "q" * 58
+B = "aden1z" + "p" * 58
 
 
 def transaction(label, outputs, previous=None):
@@ -63,7 +63,7 @@ def block(height, key, parent, txs):
 
 class PublicNode:
     def __init__(self):
-        self.genesis = NETWORKS["chernobyl"][0]
+        self.genesis = NETWORKS["aden"][0]
         self.reward = transaction("old reward", [(A, "50")])
         self.payment = transaction("payment", [(B, "1"), (A, "48.99980550")], self.reward)
         self.chain = [
@@ -77,7 +77,7 @@ class PublicNode:
     def call(self, method, *p):
         if method == "getblockchaininfo":
             return {
-                "chain": "chernobyl",
+                "chain": "aden",
                 "blocks": len(self.chain) - 1,
                 "bestblockhash": self.chain[-1]["hash"],
             }
@@ -103,7 +103,7 @@ class ExplorerTest(unittest.TestCase):
         self.scratch = tempfile.TemporaryDirectory()
         self.addCleanup(self.scratch.cleanup)
         self.node = PublicNode()
-        self.index = Index(Path(self.scratch.name) / "index.sqlite3", self.node, "chernobyl")
+        self.index = Index(Path(self.scratch.name) / "index.sqlite3", self.node, "aden")
         self.db = connect(self.index.path)
         self.addCleanup(self.db.close)
         self.index.sync(self.db)

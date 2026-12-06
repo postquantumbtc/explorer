@@ -11,22 +11,22 @@ Run one process for each network you want to serve. Mainnet is the default.
 | Network | Command | Local RPC | Web interface |
 | --- | --- | ---: | --- |
 | Mainnet | `./explorer.py` | 9332 | [Mainnet Explorer](http://127.0.0.1:8788) |
-| Chernobyl | `./explorer.py --network chernobyl` | 49332 | [Chernobyl Explorer](http://127.0.0.1:8789) |
+| Aden | `./explorer.py --network aden` | 49332 | [Aden Explorer](http://127.0.0.1:8789) |
 
-The Explorer uses a separate SQLite index per network. Chernobyl reads the upgraded Core node's cookie from the existing `testnet4/` subdirectory and builds `chernobyl.sqlite3` with `chernobyl1z…` addresses from the full block history. Override the RPC settings for a custom installation. [Mainnet API](http://127.0.0.1:8788/api) · [Chernobyl OpenAPI specification](http://127.0.0.1:8789/api/v1/openapi.json)
+The Explorer uses a separate SQLite index per network. Aden reads the upgraded Core node's cookie from the `aden/` subdirectory and builds `aden.sqlite3` with `aden1z…` addresses from the full block history. Override the RPC settings for a custom installation. [Mainnet API](http://127.0.0.1:8788/api) · [Aden OpenAPI specification](http://127.0.0.1:8789/api/v1/openapi.json)
 
 ```sh
-./explorer.py --network chernobyl --rpc-port 49332 --rpc-cookie /path/to/testnet4/.cookie --port 8789
+./explorer.py --network aden --rpc-port 49332 --rpc-cookie /path/to/aden/.cookie --port 8789
 python3 -B -m unittest -v
 ```
 
-The `--rpc-cookie` option takes precedence over the `QBIT_RPC_COOKIE` environment variable. Select `main` or `chernobyl` with `--network`. The node's genesis hash must match the selected network. The server binds to localhost by default. Press Ctrl+C to stop it in the foreground.
+The `--rpc-cookie` option takes precedence over the `QBIT_RPC_COOKIE` environment variable. Select `main` or `aden` with `--network`. The node's genesis hash must match the selected network. The server binds to localhost by default. Press Ctrl+C to stop it in the foreground.
 
 ## Hosted Explorer
 
-The public explorer serves mainnet at `/` and Chernobyl at `/chernobyl/`. Both indexes have independent SQLite databases under `/var/lib/qbit-explorer`. The network switch in the footer changes chains. JSON clients can select a chain by URL, including the OpenAPI description. [Mainnet network status](https://explorer.postquantumbtc.org/api/v1/network) · [Chernobyl network status](https://explorer.postquantumbtc.org/chernobyl/api/v1/network)
+The public explorer serves mainnet at `/` and Aden at `/aden/`. Both indexes have independent SQLite databases under `/var/lib/qbit-explorer`. The network switch in the footer changes chains. JSON clients can select a chain by URL, including the OpenAPI description. [Mainnet network status](https://explorer.postquantumbtc.org/api/v1/network) · [Aden network status](https://explorer.postquantumbtc.org/aden/api/v1/network)
 
-The Docker image runs `--both-networks`. Configure `QBIT_MAIN_RPC_{HOST,PORT,USER,PASSWORD}` and `QBIT_CHERNOBYL_RPC_{HOST,PORT,USER,PASSWORD}` with the private Core service addresses and read-only RPC accounts. Local single-network operation continues to support cookie authentication.
+The Docker image runs `--both-networks`. Configure `QBIT_MAIN_RPC_{HOST,PORT,USER,PASSWORD}` and `QBIT_ADEN_RPC_{HOST,PORT,USER,PASSWORD}` with the private Core service addresses and read-only RPC accounts. Local single-network operation continues to support cookie authentication.
 
 ## JSON API
 

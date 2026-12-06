@@ -29,4 +29,4 @@ jobs:
           url=http://$(docker port "$cid" 8080/tcp)
           curl --retry 20 --retry-all-errors --retry-delay 1 --retry-max-time 45 --max-time 5 -fsS "$url/" -o /dev/null || { docker logs "$cid"; exit 1; }
           curl -fsS "$url/api/v1/openapi.json" | jq -e '.openapi'
-          curl -fsS "$url/chernobyl/api/v1/openapi.json" | jq -e '.openapi'
+          curl -fsS "$url/aden/api/v1/openapi.json" | jq -e '.openapi'
