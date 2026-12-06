@@ -3,36 +3,61 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#132b23" />
+    <meta name="theme-color" content="#102c23" />
     <title>QBIT Explorer</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" href="/brand/qbit-icon.png" />
     <link rel="stylesheet" href="/style.css" />
     <script src="/app.js" defer></script>
+    <link rel="stylesheet" href="/brand/layout.css">
+    <script defer src="/brand/layout.js"></script>
   </head>
-  <body>
-    <a href="#main" class="skip">Skip to content</a>
-    <header class="topbar">
-      <div class="bar-inner">
-        <a href="/" class="brand" aria-label="QBIT Explorer home"
-          ><span class="mark" aria-hidden="true"></span><b>qbit</b><span class="brand-divider"></span
-          ><span>Explorer</span></a
-        >
-        <nav class="main-nav" aria-label="Main navigation">
-          <a href="/" data-nav="home">Overview</a><a href="/blocks" data-nav="blocks">Blocks</a
-          ><a href="/transactions" data-nav="transactions">Transactions</a
-          ><a href="/addresses" data-nav="addresses">Addresses</a>
+  <body class="site">
+    <!-- shared header -->
+    <a href="#main" class="skip site-skip">Skip to content</a>
+    <header class="site-header" id="top" tabindex="-1" data-site-host="explorer.postquantumbtc.org">
+      <div class="site-width site-bar">
+        <a class="site-brand" href="https://postquantumbtc.org/" aria-label="QBitcoin home">
+          <img class="brand-logo" src="/brand/qbit-logo.svg" width="104" height="38" alt="">
+        </a>
+        <nav class="site-menu" aria-label="QBitcoin services">
+          <a href="https://postquantumbtc.org/">Home</a>
+          <a href="/" aria-current="page">Explorer</a>
+          <a href="https://wallet.postquantumbtc.org/">Wallet</a>
+          <a href="https://swap.postquantumbtc.org/">Swap</a>
         </nav>
-        <span class="network" id="network" role="status"><i></i><span>Connecting</span></span>
+        <a class="site-github" href="https://github.com/postquantumbtc/qbitcoin">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </header>
+    <!-- end shared header -->
     <main class="wrap" id="main" tabindex="-1">
-      <p class="loading" role="status">Loading chain data…</p>
+      <div class="explorer-tools">
+        <nav class="explorer-nav" aria-label="Explorer navigation">
+          <a href="/" data-nav="home">Overview</a>
+          <a href="/blocks" data-nav="blocks">Blocks</a>
+          <a href="/transactions" data-nav="transactions">Transactions</a>
+          <a href="/addresses" data-nav="addresses">Addresses</a>
+          <a href="/api" data-nav="api">JSON API</a>
+        </nav>
+        <div class="chain-tools">
+          <!-- network-switch -->
+          <span class="network" id="network" role="status"><i aria-hidden="true"></i><span>Connecting</span></span>
+        </div>
+      </div>
+      <div id="explorer-content" tabindex="-1"><p class="loading" role="status">Loading chain data…</p></div>
     </main>
-    <footer class="foot">
-      <div class="wrap foot-in">
-        <!-- network-switch --><span class="foot-brand"><i class="mini-mark"></i> QBIT Explorer</span
-        ><a href="/api">JSON API <span aria-hidden="true">↗</span></a>
+    <!-- shared footer -->
+    <footer class="site-footer">
+      <div class="site-width site-footer-inner">
+        <a class="site-footer-brand" href="https://postquantumbtc.org/">
+          <img src="/brand/qbit-symbol.svg" width="22" height="22" alt="">QBitcoin
+        </a>
+        <nav class="site-references" aria-label="Signature references">
+          <a href="https://bitcoinops.org/en/topics/quantum-resistance/">Bitcoin signature security</a>
+          <a href="https://csrc.nist.gov/pubs/fips/204/final">NIST signature standard</a>
+        </nav>
+        <a class="site-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
+    <!-- end shared footer -->
   </body>
 </html>

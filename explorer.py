@@ -20,6 +20,11 @@ from contract import specification
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {
+    "/brand/layout.css": "text/css; charset=utf-8",
+    "/brand/layout.js": "text/javascript; charset=utf-8",
+    "/brand/qbit-logo.svg": "image/svg+xml",
+    "/brand/qbit-symbol.svg": "image/svg+xml",
+    "/brand/qbit-icon.png": "image/png",
     "/app.js": "text/javascript; charset=utf-8",
     "/style.css": "text/css; charset=utf-8",
     "/fonts/dm-sans.ttf": "font/ttf",

@@ -1,7 +1,7 @@
 "use strict";
 
 const chainBase = /^\/aden(?:\/|$)/.test(location.pathname) ? "/aden" : "";
-const main = document.querySelector("#main");
+const main = document.querySelector("#explorer-content");
 const networkBadge = document.querySelector("#network");
 const quantity = new Intl.NumberFormat("en-US");
 const stamp = new Intl.DateTimeFormat("en-US", {
