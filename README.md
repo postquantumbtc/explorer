@@ -2,6 +2,8 @@
 
 QBIT Explorer is a standalone block explorer and read-only JSON API for Qbitcoin. Search by block height, block hash, transaction ID or ML-DSA-87 address. Each entity has a shareable page and a link to its JSON representation.
 
+The Explorer follows the public PoNW chains. Block 1 pays the network reserve. Later blocks pay the receiving address chosen by the miner. [Core mining and issuance](https://github.com/postquantumbtc/qbitcoin#project-reserve)
+
 ## Run the explorer
 
 Use Python 3.9 or later and a running Qbitcoin Core node. The explorer uses the Python standard library, SQLite and the bundled web assets.
@@ -13,10 +15,10 @@ Run one process for each network you want to serve. Mainnet is the default.
 | Mainnet | `./explorer.py` | 9332 | [Mainnet Explorer](http://127.0.0.1:8788) |
 | Aden | `./explorer.py --network aden` | 49332 | [Aden Explorer](http://127.0.0.1:8789) |
 
-The Explorer uses a separate SQLite index per network. Aden reads the upgraded Core node's cookie from the `aden-ponw/` subdirectory and builds `aden-ponw.sqlite3` with `aden1z…` addresses from the full block history. Override the RPC settings for a custom installation. [Mainnet API](http://127.0.0.1:8788/api) · [Aden OpenAPI specification](http://127.0.0.1:8789/api/v1/openapi.json)
+The Explorer uses a separate SQLite index per network. Aden reads the upgraded Core node's cookie from the `aden-ponw-v1/` subdirectory and builds `aden-ponw-v1.sqlite3` with `aden1z…` addresses from the full block history. Override the RPC settings for a custom installation. [Mainnet API](http://127.0.0.1:8788/api) · [Aden OpenAPI specification](http://127.0.0.1:8789/api/v1/openapi.json)
 
 ```sh
-./explorer.py --network aden --rpc-port 49332 --rpc-cookie /path/to/aden-ponw/.cookie --port 8789
+./explorer.py --network aden --rpc-port 49332 --rpc-cookie /path/to/aden-ponw-v1/.cookie --port 8789
 python3 -B -m unittest -v
 ```
 
