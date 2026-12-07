@@ -33,7 +33,7 @@ ASSETS = {
 PAGE = re.compile(r"/(?:|blocks|transactions|addresses|mempool|api|(?:block|tx|address)/[^/]+)")
 PORTS = {"main": 9332, "aden": 49332}
 WEB_PORTS = {"main": 8788, "aden": 8789}
-DIRS = {"main": "", "aden": "aden-v2"}
+DIRS = {"main": "main-ponw", "aden": "aden-ponw"}
 
 
 def default_cookie(network):
@@ -187,7 +187,7 @@ def main():
         credentials = f"{user}:{password}".encode() if user else None
         cookie = opts.rpc_cookie.expanduser() if opts.rpc_cookie else default_cookie(net)
         node = Node(port, cookie, host, credentials)
-        indexes[net] = Index(opts.data_dir.expanduser() / ("aden-v2.sqlite3" if net == "aden" else "main.sqlite3"), node, net)
+        indexes[net] = Index(opts.data_dir.expanduser() / f"{DIRS[net]}.sqlite3", node, net)
     stop = threading.Event()
     with ThreadingHTTPServer((opts.bind, opts.port), Handler) as server:
         server.indexes = indexes

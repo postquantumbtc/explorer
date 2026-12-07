@@ -11,8 +11,8 @@ from decimal import Decimal
 from pathlib import Path
 
 NETWORKS = {
-    "main": ("000000001ef6dd17b33c25c1cf163313ecdce3cc82e9ec2f6df9f6505eebf5cd", "qbc"),
-    "aden": ("00000000eb71122364b7759ee99ee4063852d4fcbaf2227f4f13616a835bcb89", "aden"),
+    "main": ("000169bc2b6d32eb55db89c448eca396fa8627e225c129345210d9339b3287cf", "qbc"),
+    "aden": ("00016e5b9de133f5124d599d9e394cdd2999858249219d88664481649f459870", "aden"),
 }
 
 
