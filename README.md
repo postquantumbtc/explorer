@@ -15,10 +15,10 @@ Run one process for each network you want to serve. Mainnet is the default.
 | Mainnet | `./explorer.py` | 9332 | [Mainnet Explorer](http://127.0.0.1:8788) |
 | Aden | `./explorer.py --network aden` | 49332 | [Aden Explorer](http://127.0.0.1:8789) |
 
-The Explorer uses a separate SQLite index per network. Aden reads the upgraded Core node's cookie from the `aden-ponw-v1/` subdirectory and builds `aden-ponw-v1.sqlite3` with `aden1z…` addresses from the full block history. Override the RPC settings for a custom installation. [Mainnet API](http://127.0.0.1:8788/api) · [Aden OpenAPI specification](http://127.0.0.1:8789/api/v1/openapi.json)
+The Explorer uses a separate SQLite index per network. Aden reads the upgraded Core node's cookie from the `aden-ponw-v2/` subdirectory and builds `aden-ponw-v2.sqlite3` with `aden1z…` addresses from the full block history. Override the RPC settings for a custom installation. [Mainnet API](http://127.0.0.1:8788/api) · [Aden OpenAPI specification](http://127.0.0.1:8789/api/v1/openapi.json)
 
 ```sh
-./explorer.py --network aden --rpc-port 49332 --rpc-cookie /path/to/aden-ponw-v1/.cookie --port 8789
+./explorer.py --network aden --rpc-port 49332 --rpc-cookie /path/to/aden-ponw-v2/.cookie --port 8789
 python3 -B -m unittest -v
 ```
 

@@ -33,7 +33,7 @@ ASSETS = {
 PAGE = re.compile(r"/(?:|blocks|transactions|addresses|mempool|api|(?:block|tx|address)/[^/]+)")
 PORTS = {"main": 9332, "aden": 49332}
 WEB_PORTS = {"main": 8788, "aden": 8789}
-DIRS = {"main": "main-ponw-v1", "aden": "aden-ponw-v1"}
+DIRS = {"main": "main-ponw-v2", "aden": "aden-ponw-v2"}
 
 
 def default_cookie(network):
